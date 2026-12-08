@@ -1,0 +1,1196 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌱 綠豆長大了｜小二科學互動動畫</title>
+  <style>
+    :root {
+      --bg: #f2fbf3;
+      --card: #ffffff;
+      --green: #16a34a;
+      --green-dark: #166534;
+      --green-light: #dcfce7;
+      --yellow: #f59e0b;
+      --yellow-light: #fef3c7;
+      --text: #1f2937;
+      --border: #cdebd6;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      background: linear-gradient(180deg, #e7f8ec 0%, #f9fdf9 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* 頂部標題與版面切換 */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 18px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.65rem;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: #374151;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 1.08rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: var(--green-light);
+    }
+
+    /* 版面切換控制 */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* 控制面板 */
+    .control-box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .day-pill {
+      background: var(--green);
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: bold;
+      padding: 7px 20px;
+      border-radius: 999px;
+      min-width: 118px;
+      text-align: center;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 9px 15px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-play {
+      background: #16a34a;
+      color: #fff;
+    }
+    .btn-play:hover { background: #15803d; }
+
+    .btn-reset {
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .btn-reset:hover { background: #d1d5db; }
+
+    .btn-label {
+      background: var(--yellow-light);
+      color: #92400e;
+      border: 2px solid #fcd34d;
+    }
+    .btn-label.active {
+      background: var(--yellow);
+      color: #fff;
+      border-color: #d97706;
+    }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: var(--green-dark);
+    }
+
+    input[type="range"] {
+      flex: 1;
+      height: 10px;
+      accent-color: #16a34a;
+      cursor: pointer;
+    }
+
+    .quick-days {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-day {
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 6px 14px;
+      font-size: 0.96rem;
+      border-radius: 999px;
+    }
+
+    .btn-day.current, .btn-day:hover {
+      background: #22c55e;
+      color: #fff;
+    }
+
+    /* 一句話小提示 */
+    .tip-bar {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      font-size: 1.12rem;
+      font-weight: bold;
+      color: #92400e;
+      text-align: center;
+    }
+
+    /* 四個膠杯卡片 */
+    .cups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .cup-card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .cup-card.normal {
+      border-color: #4ade80;
+      background: linear-gradient(180deg, #ffffff 0%, #f6fef8 100%);
+    }
+
+    .cup-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .cup-name {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: bold;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .b-normal {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.75rem;
+      padding: 3px 7px;
+      letter-spacing: -0.3px;
+    }
+    .b-dark   { background: #e5e7eb; color: #1f2937; }
+    .b-noair  { background: #e0f2fe; color: #075985; }
+    .b-water  { background: #dbeafe; color: #1e40af; }
+
+    .svg-box {
+      width: 100%;
+      max-width: 235px;
+      height: 265px;
+    }
+
+    .cup-note {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      text-align: center;
+      color: #334155;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .box-btn {
+      margin-top: 6px;
+      width: 100%;
+      background: #374151;
+      color: #fff;
+      font-size: 0.95rem;
+      padding: 7px 12px;
+    }
+    .box-btn:hover { background: #1f2937; }
+
+    /* 黑盒開關平滑動畫 */
+    #black-box {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    #black-box.opened {
+      transform: translateY(-195px);
+      opacity: 0.15;
+    }
+
+    /* ========== 版面二：小測驗 ========== */
+    .quiz-wrap {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .quiz-top h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--green-dark);
+    }
+
+    .star-score {
+      background: var(--yellow-light);
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+
+    .quiz-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .q-card {
+      background: #f9fdf9;
+      border: 2px solid #d1fae5;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .q-title {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      line-height: 1.45;
+      color: #1f2937;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: #1f2937;
+      padding: 11px 14px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      border-radius: 14px;
+    }
+
+    .q-opt:hover {
+      background: #f0fdf4;
+      border-color: #4ade80;
+    }
+
+    .q-opt.is-right {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+    }
+
+    .q-opt.is-wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .q-fb {
+      margin-top: 10px;
+      min-height: 26px;
+      font-size: 1.02rem;
+      font-weight: bold;
+    }
+
+    .q-fb.ok { color: #15803d; }
+    .q-fb.no { color: #dc2626; }
+
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-back {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 11px 22px;
+      font-size: 1.08rem;
+    }
+    .btn-back:hover { background: #bae6fd; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 頂部導覽列 -->
+    <header class="top-bar">
+      <h1 class="app-title">🌱 綠豆長大了</h1>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" id="tabExp" onclick="switchPage('exp')">🔬 看實驗</button>
+        <button class="tab-btn" id="tabQuiz" onclick="switchPage('quiz')">⭐ 小測驗</button>
+      </nav>
+    </header>
+
+    <!-- ==================== 版面一：看實驗 ==================== -->
+    <main id="page-exp" class="page active">
+      <section class="control-box">
+        <div class="control-row">
+          <div class="day-pill" id="dayPill">第 1 天</div>
+          <div class="btn-row">
+            <button class="btn-play" id="playBtn">▶ 播放</button>
+            <button class="btn-reset" id="resetBtn">🔄 重來</button>
+            <button class="btn-label active" id="labelBtn">🏷️ 根、莖、葉：開</button>
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <span>第1天</span>
+          <input type="range" id="daySlider" min="1" max="10" value="1" step="1" />
+          <span>第10天</span>
+        </div>
+
+        <div class="quick-days">
+          <button class="btn-day current" data-day="1">🌰 種豆（第1天）</button>
+          <button class="btn-day" data-day="3">🌱 長根（第3天）</button>
+          <button class="btn-day" data-day="5">🌿 長莖（第5天）</button>
+          <button class="btn-day" data-day="8">🍃 長葉（第8天）</button>
+        </div>
+      </section>
+
+      <div class="tip-bar" id="tipBar">💡 第 1 天：綠豆放在濕棉花上，準備長大！</div>
+
+      <!-- 四個膠杯 -->
+      <section class="cups-grid">
+        <!-- 1. 正常組 -->
+        <div class="cup-card normal">
+          <div class="cup-head">
+            <h3 class="cup-name">1. 正常組</h3>
+            <span class="badge b-normal">☀️陽光 💨空氣 💧適量水</span>
+          </div>
+          <svg class="svg-box" viewBox="0 0 240 265">
+            <defs>
+              <linearGradient id="cupGlass" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.55" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.5" />
+              </linearGradient>
+              <linearGradient id="leafGradL" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4ade80" />
+                <stop offset="100%" stop-color="#15803d" />
+              </linearGradient>
+              <linearGradient id="leafGradR" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#86efac" />
+                <stop offset="100%" stop-color="#16a34a" />
+              </linearGradient>
+            </defs>
+
+            <!-- 太陽 -->
+            <g class="sun-icon">
+              <circle cx="202" cy="34" r="16" fill="#facc15" />
+              <g stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round">
+                <line x1="202" y1="9" x2="202" y2="14" />
+                <line x1="202" y1="54" x2="202" y2="59" />
+                <line x1="177" y1="34" x2="182" y2="34" />
+                <line x1="222" y1="34" x2="227" y2="34" />
+                <line x1="184" y1="16" x2="188" y2="20" />
+                <line x1="216" y1="48" x2="220" y2="52" />
+                <line x1="220" y1="16" x2="216" y2="20" />
+                <line x1="188" y1="48" x2="184" y2="52" />
+              </g>
+            </g>
+
+            <!-- 膠杯背面 -->
+            <polygon points="58,124 182,124 166,246 74,246" fill="url(#cupGlass)" stroke="#93c5fd" stroke-width="2.2" />
+
+            <!-- 濕棉花 -->
+            <g>
+              <ellipse cx="95" cy="216" rx="22" ry="15" fill="#ffffff" stroke="#e2e8f0" />
+              <ellipse cx="120" cy="219" rx="26" ry="16" fill="#ffffff" stroke="#e2e8f0" />
+              <ellipse cx="145" cy="216" rx="22" ry="15" fill="#ffffff" stroke="#e2e8f0" />
+              <rect x="75" y="219" width="90" height="25" rx="8" fill="#f8fafc" />
+            </g>
+
+            <!-- 植物（正常組） -->
+            <g id="normal-plant">
+              <!-- 根部（pathLength=100 平滑生長） -->
+              <g id="n-roots" fill="none" stroke-linecap="round">
+                <path id="n-root-main" d="M120,203 C117,214 123,225 119,240" stroke="#fef3c7" stroke-width="4" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+                <path id="n-root-l1" d="M119,215 C111,220 106,227 101,234" stroke="#fde68a" stroke-width="2.4" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+                <path id="n-root-r1" d="M120,218 C128,223 134,229 139,236" stroke="#fde68a" stroke-width="2.4" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+                <path id="n-root-l2" d="M120,226 C113,231 110,236 107,242" stroke="#fef08a" stroke-width="1.8" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+                <path id="n-root-r2" d="M120,228 C127,233 131,237 134,242" stroke="#fef08a" stroke-width="1.8" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+              </g>
+
+              <!-- 脫落的綠豆皮 -->
+              <ellipse id="n-shed-coat" cx="132" cy="204" rx="5.5" ry="3.5" fill="#15803d" opacity="0" transform="rotate(20 132 204)" />
+
+              <!-- 會隨微風輕輕擺動的上半部 -->
+              <g id="n-sway-group">
+                <!-- 莖 -->
+                <path id="n-stem" d="M120,201 Q120,201 120,201" fill="none" stroke="#84cc16" stroke-width="4" stroke-linecap="round" opacity="0" />
+
+                <!-- 兩片子葉（隨莖抬起） -->
+                <g id="n-cotyledons" opacity="0">
+                  <ellipse id="n-cot-l" cx="-4" cy="0" rx="6" ry="4" fill="#bef264" stroke="#65a30d" stroke-width="1" />
+                  <ellipse id="n-cot-r" cx="4" cy="0" rx="6" ry="4" fill="#d9f99d" stroke="#65a30d" stroke-width="1" />
+                </g>
+
+                <!-- 兩片真葉（由芽慢慢展開） -->
+                <g id="n-leaves" opacity="0">
+                  <g id="n-leaf-left">
+                    <path d="M0,0 C-14,-24 -42,-16 -38,3 C-34,17 -12,11 0,0 Z" fill="url(#leafGradL)" stroke="#15803d" stroke-width="1.3" />
+                    <path d="M-2,0 Q-18,-5 -30,-1" fill="none" stroke="#bbf7d0" stroke-width="1.3" stroke-linecap="round" />
+                  </g>
+                  <g id="n-leaf-right">
+                    <path d="M0,0 C14,-24 42,-16 38,3 C34,17 12,11 0,0 Z" fill="url(#leafGradR)" stroke="#15803d" stroke-width="1.3" />
+                    <path d="M2,0 Q18,-5 30,-1" fill="none" stroke="#dcfce7" stroke-width="1.3" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <!-- 綠豆種子（初期在棉花上，裂開後漸隱） -->
+                <g id="n-bean-group" transform="translate(120, 200)">
+                  <ellipse id="n-bean" cx="0" cy="0" rx="8.5" ry="6" fill="#15803d" stroke="#14532d" stroke-width="1.4" />
+                  <path id="n-bean-crack" d="M-2,-4 Q1,0 -1,4" fill="none" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round" opacity="0" />
+                </g>
+              </g>
+            </g>
+
+            <!-- 膠杯口與反光 -->
+            <ellipse cx="120" cy="124" rx="62" ry="9" fill="none" stroke="#60a5fa" stroke-width="2.2" />
+            <line x1="74" y1="142" x2="84" y2="232" stroke="rgba(255,255,255,0.75)" stroke-width="4" stroke-linecap="round" />
+
+            <!-- 根、莖、葉標籤 -->
+            <g id="n-labels">
+              <g id="lbl-root" opacity="0">
+                <line x1="138" y1="228" x2="182" y2="228" stroke="#b45309" stroke-width="2" />
+                <rect x="182" y="215" width="42" height="25" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+                <text x="203" y="233" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">根</text>
+              </g>
+              <g id="lbl-stem" opacity="0">
+                <line x1="126" y1="150" x2="182" y2="150" stroke="#15803d" stroke-width="2" />
+                <rect x="182" y="137" width="42" height="25" rx="9" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5" />
+                <text x="203" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">莖</text>
+              </g>
+              <g id="lbl-leaf" opacity="0">
+                <line x1="154" y1="82" x2="182" y2="82" stroke="#15803d" stroke-width="2" />
+                <rect x="182" y="69" width="42" height="25" rx="9" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5" />
+                <text x="203" y="87" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">葉</text>
+              </g>
+            </g>
+          </svg>
+          <div class="cup-note" id="note-normal">綠豆睡在濕棉花上。</div>
+        </div>
+
+        <!-- 2. 沒有陽光組 -->
+        <div class="cup-card">
+          <div class="cup-head">
+            <h3 class="cup-name">2. 沒陽光</h3>
+            <span class="badge b-dark">📦 黑盒蓋住</span>
+          </div>
+          <svg class="svg-box" viewBox="0 0 240 265">
+            <polygon points="58,124 182,124 166,246 74,246" fill="url(#cupGlass)" stroke="#93c5fd" stroke-width="2.2" />
+            <g>
+              <ellipse cx="95" cy="216" rx="22" ry="15" fill="#ffffff" stroke="#e2e8f0" />
+              <ellipse cx="120" cy="219" rx="26" ry="16" fill="#ffffff" stroke="#e2e8f0" />
+              <ellipse cx="145" cy="216" rx="22" ry="15" fill="#ffffff" stroke="#e2e8f0" />
+              <rect x="75" y="219" width="90" height="25" rx="8" fill="#f8fafc" />
+            </g>
+
+            <!-- 植物（沒陽光：莖又細又白、葉子細小發黃） -->
+            <g id="dark-plant">
+              <path id="d-root-main" d="M120,203 C118,215 122,226 120,238" fill="none" stroke="#fef3c7" stroke-width="3.4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+              <path id="d-root-side" d="M119,218 C111,224 107,229 104,235" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+              <path id="d-stem" d="M120,201 Q120,201 120,201" fill="none" stroke="#fef08a" stroke-width="3.4" stroke-linecap="round" opacity="0" />
+              <g id="d-leaves" opacity="0">
+                <path d="M0,0 C-10,-14 -24,-8 -21,3 C-18,11 -7,7 0,0 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.1" />
+                <path d="M0,0 C10,-14 24,-8 21,3 C18,11 7,7 0,0 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.1" />
+              </g>
+              <ellipse id="d-bean" cx="120" cy="200" rx="8.5" ry="6" fill="#15803d" stroke="#14532d" stroke-width="1.4" />
+            </g>
+
+            <ellipse cx="120" cy="124" rx="62" ry="9" fill="none" stroke="#60a5fa" stroke-width="2.2" />
+
+            <!-- 黑色盒子 -->
+            <g id="black-box">
+              <rect x="34" y="24" width="172" height="226" rx="12" fill="#1f2937" stroke="#111827" stroke-width="3" />
+              <rect x="44" y="34" width="152" height="206" rx="8" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="6,4" />
+              <text x="120" y="128" text-anchor="middle" fill="#f9fafb" font-size="19" font-weight="bold">黑色盒子</text>
+              <text x="120" y="156" text-anchor="middle" fill="#fbbf24" font-size="14">沒有陽光</text>
+            </g>
+          </svg>
+          <button class="box-btn" id="boxBtn">📦 打開黑盒看看</button>
+          <div class="cup-note" id="note-dark">黑盒蓋住了，裡面黑黑的。</div>
+        </div>
+
+        <!-- 3. 沒有空氣組 -->
+        <div class="cup-card">
+          <div class="cup-head">
+            <h3 class="cup-name">3. 沒空氣</h3>
+            <span class="badge b-noair">🫧 透明膜封口</span>
+          </div>
+          <svg class="svg-box" viewBox="0 0 240 265">
+            <!-- 太陽（與正常組相同） -->
+            <g class="sun-icon">
+              <circle cx="202" cy="34" r="16" fill="#facc15" />
+              <g stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round">
+                <line x1="202" y1="9" x2="202" y2="14" />
+                <line x1="202" y1="54" x2="202" y2="59" />
+                <line x1="177" y1="34" x2="182" y2="34" />
+                <line x1="222" y1="34" x2="227" y2="34" />
+                <line x1="184" y1="16" x2="188" y2="20" />
+                <line x1="216" y1="48" x2="220" y2="52" />
+                <line x1="220" y1="16" x2="216" y2="20" />
+                <line x1="188" y1="48" x2="184" y2="52" />
+              </g>
+            </g>
+
+            <polygon points="58,124 182,124 166,246 74,246" fill="url(#cupGlass)" stroke="#93c5fd" stroke-width="2.2" />
+            <g>
+              <ellipse cx="95" cy="216" rx="22" ry="15" fill="#ffffff" stroke="#e2e8f0" />
+              <ellipse cx="120" cy="219" rx="26" ry="16" fill="#ffffff" stroke="#e2e8f0" />
+              <ellipse cx="145" cy="216" rx="22" ry="15" fill="#ffffff" stroke="#e2e8f0" />
+              <rect x="75" y="219" width="90" height="25" rx="8" fill="#f8fafc" />
+            </g>
+
+            <ellipse id="na-bean" cx="120" cy="200" rx="8.5" ry="6" fill="#15803d" stroke="#14532d" stroke-width="1.4" />
+
+            <!-- 透明薄膜與橡筋 -->
+            <ellipse cx="120" cy="124" rx="62" ry="9" fill="rgba(186,230,253,0.68)" stroke="#0284c7" stroke-width="2.2" />
+            <path d="M55,124 L58,141 Q120,147 182,141 L185,124 Z" fill="rgba(224,242,254,0.55)" stroke="#38bdf8" stroke-width="1.4" />
+            <line x1="78" y1="121" x2="104" y2="127" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="138" y1="120" x2="158" y2="125" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+            <path d="M57,133 Q120,140 183,133" fill="none" stroke="#ef4444" stroke-width="3" />
+
+            <!-- 水珠 -->
+            <g id="na-drops" opacity="0">
+              <circle cx="94" cy="149" r="2.5" fill="#7dd3fc" />
+              <circle cx="118" cy="153" r="2.2" fill="#7dd3fc" />
+              <circle cx="144" cy="148" r="2.5" fill="#7dd3fc" />
+            </g>
+
+            <!-- 簡單標示 -->
+            <line x1="120" y1="113" x2="120" y2="90" stroke="#0284c7" stroke-width="2" />
+            <rect x="78" y="64" width="84" height="26" rx="9" fill="#e0f2fe" stroke="#38bdf8" />
+            <text x="120" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#0369a1">透明膜封口</text>
+          </svg>
+          <div class="cup-note" id="note-noair">杯口封住了，沒有空氣。</div>
+        </div>
+
+        <!-- 4. 水分過量組 -->
+        <div class="cup-card">
+          <div class="cup-head">
+            <h3 class="cup-name">4. 水太多</h3>
+            <span class="badge b-water">💧 水淹過綠豆</span>
+          </div>
+          <svg class="svg-box" viewBox="0 0 240 265">
+            <!-- 太陽（與正常組相同） -->
+            <g class="sun-icon">
+              <circle cx="202" cy="34" r="16" fill="#facc15" />
+              <g stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round">
+                <line x1="202" y1="9" x2="202" y2="14" />
+                <line x1="202" y1="54" x2="202" y2="59" />
+                <line x1="177" y1="34" x2="182" y2="34" />
+                <line x1="222" y1="34" x2="227" y2="34" />
+                <line x1="184" y1="16" x2="188" y2="20" />
+                <line x1="216" y1="48" x2="220" y2="52" />
+                <line x1="220" y1="16" x2="216" y2="20" />
+                <line x1="188" y1="48" x2="184" y2="52" />
+              </g>
+            </g>
+
+            <polygon points="58,124 182,124 166,246 74,246" fill="url(#cupGlass)" stroke="#93c5fd" stroke-width="2.2" />
+            <g>
+              <ellipse cx="95" cy="216" rx="22" ry="15" fill="#e0f2fe" stroke="#bae6fd" />
+              <ellipse cx="120" cy="219" rx="26" ry="16" fill="#e0f2fe" stroke="#bae6fd" />
+              <ellipse cx="145" cy="216" rx="22" ry="15" fill="#e0f2fe" stroke="#bae6fd" />
+              <rect x="75" y="219" width="90" height="25" rx="8" fill="#dbeafe" />
+            </g>
+
+            <!-- 浸在水裡的綠豆 -->
+            <g>
+              <ellipse id="w-bean" cx="120" cy="201" rx="8.5" ry="6" fill="#15803d" stroke="#14532d" stroke-width="1.4" />
+              <circle id="w-spot1" cx="117" cy="200" r="2.6" fill="#78350f" opacity="0" />
+              <circle id="w-spot2" cx="124" cy="202" r="2" fill="#713f12" opacity="0" />
+            </g>
+
+            <!-- 積水 -->
+            <polygon id="w-water-fill" points="64,158 176,158 166,246 74,246" fill="rgba(59,130,246,0.40)" />
+            <ellipse cx="120" cy="158" rx="56" ry="7" fill="rgba(96,165,250,0.62)" stroke="#2563eb" stroke-width="1.4" />
+
+            <!-- 小氣泡 -->
+            <g id="w-bubbles">
+              <circle id="wb1" cx="106" cy="186" r="2.8" fill="rgba(255,255,255,0.75)" />
+              <circle id="wb2" cx="132" cy="176" r="2.2" fill="rgba(255,255,255,0.75)" />
+            </g>
+
+            <ellipse cx="120" cy="124" rx="62" ry="9" fill="none" stroke="#60a5fa" stroke-width="2.2" />
+
+            <line x1="120" y1="150" x2="120" y2="112" stroke="#1d4ed8" stroke-width="2" />
+            <rect x="76" y="86" width="88" height="26" rx="9" fill="#dbeafe" stroke="#60a5fa" />
+            <text x="120" y="104" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">水淹過綠豆</text>
+          </svg>
+          <div class="cup-note" id="note-water">水太多，綠豆浸在水裡。</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 版面二：小測驗 ==================== -->
+    <main id="page-quiz" class="page">
+      <section class="quiz-wrap">
+        <div class="quiz-top">
+          <h2>⭐ 小小科學家測驗</h2>
+          <div class="star-score" id="starScore">已獲得：⭐ 0 / 3</div>
+        </div>
+
+        <div class="quiz-list">
+          <div class="q-card" data-q="1">
+            <p class="q-title">1. 綠豆長大時，最先長出什麼？最後長出什麼？</p>
+            <div class="q-opts">
+              <button class="q-opt" onclick="answerQuiz(1, false, this)">A. 先長葉 → 再長莖 → 最後長根</button>
+              <button class="q-opt" onclick="answerQuiz(1, true, this)">B. 先長根 → 再長莖 → 最後長葉</button>
+              <button class="q-opt" onclick="answerQuiz(1, false, this)">C. 一起長出來</button>
+            </div>
+            <div class="q-fb" id="fb-1"></div>
+          </div>
+
+          <div class="q-card" data-q="2">
+            <p class="q-title">2. 用黑盒蓋住（沒有陽光），綠豆芽會怎樣？</p>
+            <div class="q-opts">
+              <button class="q-opt" onclick="answerQuiz(2, true, this)">A. 莖又幼又白，葉子黃黃的</button>
+              <button class="q-opt" onclick="answerQuiz(2, false, this)">B. 葉子又大又翠綠</button>
+              <button class="q-opt" onclick="answerQuiz(2, false, this)">C. 開出紅色的花</button>
+            </div>
+            <div class="q-fb" id="fb-2"></div>
+          </div>
+
+          <div class="q-card" data-q="3">
+            <p class="q-title">3. 透明膜封口和水淹過綠豆，為什麼沒發芽？</p>
+            <div class="q-opts">
+              <button class="q-opt" onclick="answerQuiz(3, false, this)">A. 膠杯太小了</button>
+              <button class="q-opt" onclick="answerQuiz(3, false, this)">B. 棉花太白了</button>
+              <button class="q-opt" onclick="answerQuiz(3, true, this)">C. 沒有空氣，不能呼吸</button>
+            </div>
+            <div class="q-fb" id="fb-3"></div>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <button class="btn-back" onclick="switchPage('exp')">⬅️ 回到實驗再看看</button>
+          <button class="btn-reset" onclick="resetQuiz()">🔄 重新作答</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ========= 頁面切換 =========
+    function switchPage(name) {
+      document.getElementById("page-exp").classList.toggle("active", name === "exp");
+      document.getElementById("page-quiz").classList.toggle("active", name === "quiz");
+      document.getElementById("tabExp").classList.toggle("active", name === "exp");
+      document.getElementById("tabQuiz").classList.toggle("active", name === "quiz");
+      if (name === "quiz") stopPlay();
+    }
+
+    // ========= 數學補間工具 =========
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const prog = (t, start, end) => clamp((t - start) / (end - start), 0, 1);
+    const easeOut = p => 1 - Math.pow(1 - p, 2);
+    const easeInOut = p => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+
+    function lerpColor(c1, c2, p) {
+      const r = Math.round(lerp(c1[0], c2[0], p));
+      const g = Math.round(lerp(c1[1], c2[1], p));
+      const b = Math.round(lerp(c1[2], c2[2], p));
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    // ========= 動畫狀態 =========
+    let currentT = 1.0;      // 連續時間（1.0 ~ 10.0）
+    let targetT = 1.0;       // 目標天數
+    let isPlaying = false;
+    let showLabels = true;
+    let boxOpened = false;
+    let lastFrameTime = null;
+    let swayClock = 0;
+
+    // UI 元件
+    const dayPill = document.getElementById("dayPill");
+    const daySlider = document.getElementById("daySlider");
+    const playBtn = document.getElementById("playBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const labelBtn = document.getElementById("labelBtn");
+    const boxBtn = document.getElementById("boxBtn");
+    const tipBar = document.getElementById("tipBar");
+    const quickBtns = document.querySelectorAll(".btn-day");
+
+    // 每日簡短提示（小二程度）
+    const dayTips = {
+      1: "💡 第 1 天：綠豆放在濕棉花上，準備長大！",
+      2: "💡 第 2 天：綠豆喝了水，變胖了！",
+      3: "💡 第 3 天：看！正常組先長出白色的「根」！",
+      4: "💡 第 4 天：白根抓緊棉花，小芽準備往上長。",
+      5: "💡 第 5 天：接著向上長出嫩嫩的「莖」！",
+      6: "💡 第 6 天：莖越長越高，綠豆皮脫落了。",
+      7: "💡 第 7 天：莖的頂端冒出小小的嫩葉芽！",
+      8: "💡 第 8 天：最後長出翠綠的「葉子」！",
+      9: "💡 第 9 天：葉子張得大大的，曬太陽好開心！",
+      10: "💡 第 10 天：綠豆長大需要陽光、空氣和適量水！"
+    };
+
+    const normalNotes = {
+      1: "綠豆睡在濕棉花上。",
+      2: "吸飽水變胖，種皮裂開了。",
+      3: "先長出白色的「根」！",
+      4: "根變長，還分出細根。",
+      5: "再長出嫩嫩的「莖」！",
+      6: "莖挺直長高，豆皮脫落。",
+      7: "頂端冒出小小綠葉芽。",
+      8: "最後展開翠綠的「葉」！",
+      9: "葉子變大，幼苗很健康。",
+      10: "根、莖、葉都長得真強壯！"
+    };
+
+    const darkNotes = {
+      1: "黑盒蓋住了，裡面黑黑的。",
+      2: "在黑暗中吸了水，微微變胖。",
+      3: "偷偷長出小根（打開黑盒看）。",
+      4: "根變長了，還是沒有陽光。",
+      5: "莖細細白白的，努力往上找光。",
+      6: "莖長得又細又高，有點彎。",
+      7: "莖還是偏白，不夠強壯。",
+      8: "長出小小的黃葉子。",
+      9: "葉子黃黃的，莖細長無力。",
+      10: "沒陽光，長得又細又黃。"
+    };
+
+    const noAirNotes = {
+      1: "杯口封住了，沒有空氣。",
+      2: "空氣進不去，綠豆沒動靜。",
+      3: "透明膜出現小水珠，豆子沒發芽。",
+      4: "沒有空氣，長不出根。",
+      5: "還是圓圓的，沒有發芽。",
+      6: "缺乏空氣，不能呼吸。",
+      7: "一直沒有長出根和莖。",
+      8: "豆子顏色變暗，沒長大。",
+      9: "沒有空氣，完全沒發芽。",
+      10: "缺少空氣，綠豆不能生長。"
+    };
+
+    const waterNotes = {
+      1: "水太多，綠豆浸在水裡。",
+      2: "吸太多水，變得脹鼓鼓。",
+      3: "水擋住空氣，沒長出根。",
+      4: "泡太久了，豆子開始變色。",
+      5: "還是沒發芽，豆皮變暗。",
+      6: "沒有空氣，豆子慢慢變軟。",
+      7: "開始發黑，快要爛掉了。",
+      8: "綠豆變黑腐爛，沒發芽。",
+      9: "泡在水裡爛掉，不能長大。",
+      10: "水太多會缺氧，豆子爛掉了。"
+    };
+
+    function updateTexts(dayInt) {
+      dayPill.textContent = `第 ${dayInt} 天`;
+      daySlider.value = dayInt;
+      tipBar.textContent = dayTips[dayInt];
+      document.getElementById("note-normal").textContent = normalNotes[dayInt];
+      document.getElementById("note-dark").textContent = darkNotes[dayInt];
+      document.getElementById("note-noair").textContent = noAirNotes[dayInt];
+      document.getElementById("note-water").textContent = waterNotes[dayInt];
+
+      quickBtns.forEach(btn => {
+        btn.classList.toggle("current", Number(btn.dataset.day) === dayInt);
+      });
+    }
+
+    // ========= 連續自然繪製 =========
+    function renderAll(t, swayTime) {
+      renderNormal(t, swayTime);
+      renderDark(t);
+      renderNoAir(t);
+      renderWater(t, swayTime);
+    }
+
+    // 1. 正常組：自然拱芽、根系伸展、脫皮、展葉、微風擺動
+    function renderNormal(t, swayTime) {
+      const swell = easeOut(prog(t, 1.0, 2.5));
+      const bean = document.getElementById("n-bean");
+      bean.setAttribute("rx", lerp(8.5, 10.6, swell).toFixed(2));
+      bean.setAttribute("ry", lerp(6.0, 7.6, swell).toFixed(2));
+      document.getElementById("n-bean-crack").setAttribute("opacity", prog(t, 1.9, 2.7).toFixed(2));
+
+      const rMain = easeOut(prog(t, 2.2, 7.5));
+      document.getElementById("n-root-main").setAttribute("stroke-dashoffset", (100 - rMain * 100).toFixed(1));
+      document.getElementById("n-root-l1").setAttribute("stroke-dashoffset", (100 - easeOut(prog(t, 3.4, 6.2)) * 100).toFixed(1));
+      document.getElementById("n-root-r1").setAttribute("stroke-dashoffset", (100 - easeOut(prog(t, 3.7, 6.5)) * 100).toFixed(1));
+      document.getElementById("n-root-l2").setAttribute("stroke-dashoffset", (100 - easeOut(prog(t, 4.8, 8.0)) * 100).toFixed(1));
+      document.getElementById("n-root-r2").setAttribute("stroke-dashoffset", (100 - easeOut(prog(t, 5.2, 8.5)) * 100).toFixed(1));
+
+      const stemP = easeInOut(prog(t, 3.8, 9.6));
+      const stemEl = document.getElementById("n-stem");
+      const beanGroup = document.getElementById("n-bean-group");
+      const cotGroup = document.getElementById("n-cotyledons");
+      const leavesGroup = document.getElementById("n-leaves");
+      const shedCoat = document.getElementById("n-shed-coat");
+
+      let tipX = 120;
+      let tipY = 200;
+
+      if (stemP > 0.001) {
+        stemEl.setAttribute("opacity", "1");
+        tipY = lerp(200, 82, stemP);
+        const arch = Math.sin(prog(t, 3.8, 6.2) * Math.PI) * 11;
+        tipX = 120 + arch * 0.45;
+        const ctrlX = 120 - arch * 1.15 - stemP * 4;
+        const ctrlY = lerp(200, tipY, 0.52);
+
+        stemEl.setAttribute("d", `M120,201 Q${ctrlX.toFixed(1)},${ctrlY.toFixed(1)} ${tipX.toFixed(1)},${tipY.toFixed(1)}`);
+        stemEl.setAttribute("stroke-width", lerp(3.8, 6.4, stemP).toFixed(2));
+        stemEl.setAttribute("stroke", lerpColor([190, 242, 100], [34, 197, 94], prog(t, 4.2, 8.2)));
+      } else {
+        stemEl.setAttribute("opacity", "0");
+      }
+
+      const beanFade = 1 - prog(t, 4.8, 6.0);
+      beanGroup.setAttribute("opacity", beanFade.toFixed(2));
+      const beanLiftY = lerp(200, 178, prog(t, 4.0, 5.5));
+      beanGroup.setAttribute("transform", `translate(${tipX.toFixed(1)}, ${beanLiftY.toFixed(1)})`);
+      shedCoat.setAttribute("opacity", prog(t, 5.4, 6.5).toFixed(2));
+
+      const cotIn = prog(t, 4.5, 5.6);
+      const cotOut = 1 - prog(t, 8.2, 9.8) * 0.65;
+      cotGroup.setAttribute("opacity", (cotIn * cotOut).toFixed(2));
+      const cotSpread = lerp(2, 6, easeOut(prog(t, 5.2, 7.0)));
+      cotGroup.setAttribute("transform", `translate(${tipX.toFixed(1)}, ${(tipY + 5).toFixed(1)})`);
+      document.getElementById("n-cot-l").setAttribute("cx", (-cotSpread).toFixed(1));
+      document.getElementById("n-cot-r").setAttribute("cx", cotSpread.toFixed(1));
+
+      const leafP = easeOut(prog(t, 6.3, 10.0));
+      if (leafP > 0.001) {
+        leavesGroup.setAttribute("opacity", clamp(leafP * 2.2, 0, 1).toFixed(2));
+        const leafScale = lerp(0.22, 1.12, leafP);
+        const unfoldAngle = lerp(52, 4, easeOut(prog(t, 6.5, 9.2)));
+        leavesGroup.setAttribute("transform", `translate(${tipX.toFixed(1)}, ${tipY.toFixed(1)}) scale(${leafScale.toFixed(3)})`);
+        document.getElementById("n-leaf-left").setAttribute("transform", `rotate(${unfoldAngle.toFixed(1)})`);
+        document.getElementById("n-leaf-right").setAttribute("transform", `rotate(${(-unfoldAngle).toFixed(1)})`);
+      } else {
+        leavesGroup.setAttribute("opacity", "0");
+      }
+
+      const swayAmt = prog(t, 5.0, 8.5) * 2.2;
+      const swayDeg = Math.sin(swayTime * 1.8) * swayAmt;
+      document.getElementById("n-sway-group").setAttribute("transform", `rotate(${swayDeg.toFixed(2)} 120 201)`);
+
+      document.getElementById("lbl-root").setAttribute("opacity", showLabels ? prog(t, 2.7, 3.2).toFixed(2) : "0");
+      document.getElementById("lbl-stem").setAttribute("opacity", showLabels ? prog(t, 4.7, 5.2).toFixed(2) : "0");
+      document.getElementById("lbl-leaf").setAttribute("opacity", showLabels ? prog(t, 7.3, 8.0).toFixed(2) : "0");
+    }
+
+    // 2. 沒陽光組（徒長、細白、黃葉）
+    function renderDark(t) {
+      const bean = document.getElementById("d-bean");
+      bean.setAttribute("rx", lerp(8.5, 10.2, prog(t, 1, 2.5)).toFixed(2));
+      bean.setAttribute("opacity", (1 - prog(t, 5.0, 6.5) * 0.65).toFixed(2));
+
+      document.getElementById("d-root-main").setAttribute("stroke-dashoffset", (100 - easeOut(prog(t, 2.5, 7.8)) * 100).toFixed(1));
+      document.getElementById("d-root-side").setAttribute("stroke-dashoffset", (100 - easeOut(prog(t, 4.0, 7.5)) * 100).toFixed(1));
+
+      const stemP = easeInOut(prog(t, 4.2, 9.8));
+      const stemEl = document.getElementById("d-stem");
+      const leavesEl = document.getElementById("d-leaves");
+
+      if (stemP > 0.001) {
+        stemEl.setAttribute("opacity", "1");
+        const topY = lerp(200, 56, stemP);
+        const tiltX = lerp(120, 138, stemP);
+        const ctrlX = lerp(120, 108, stemP);
+        stemEl.setAttribute("d", `M120,201 Q${ctrlX.toFixed(1)},${((200 + topY) / 2).toFixed(1)} ${tiltX.toFixed(1)},${topY.toFixed(1)}`);
+
+        const lp = easeOut(prog(t, 7.4, 10.0));
+        if (lp > 0.001) {
+          leavesEl.setAttribute("opacity", clamp(lp * 2, 0, 1).toFixed(2));
+          leavesEl.setAttribute("transform", `translate(${tiltX.toFixed(1)}, ${topY.toFixed(1)}) scale(${lerp(0.25, 0.72, lp).toFixed(2)}) rotate(12)`);
+        } else {
+          leavesEl.setAttribute("opacity", "0");
+        }
+      } else {
+        stemEl.setAttribute("opacity", "0");
+        leavesEl.setAttribute("opacity", "0");
+      }
+    }
+
+    // 3. 沒空氣組
+    function renderNoAir(t) {
+      const bean = document.getElementById("na-bean");
+      bean.setAttribute("rx", lerp(8.5, 9.6, prog(t, 1, 3)).toFixed(2));
+      bean.setAttribute("fill", lerpColor([21, 128, 61], [77, 124, 15], prog(t, 6, 10)));
+      document.getElementById("na-drops").setAttribute("opacity", (prog(t, 2.4, 5.5) * 0.85).toFixed(2));
+    }
+
+    // 4. 水太多組
+    function renderWater(t, swayTime) {
+      const bean = document.getElementById("w-bean");
+      const sw = easeOut(prog(t, 1, 3.5));
+      bean.setAttribute("rx", lerp(8.5, 11.8, sw).toFixed(2));
+      bean.setAttribute("ry", lerp(6.0, 8.6, sw).toFixed(2));
+
+      let col;
+      if (t < 5) {
+        col = lerpColor([21, 128, 61], [113, 130, 28], prog(t, 2.5, 5));
+      } else {
+        col = lerpColor([113, 130, 28], [120, 65, 18], prog(t, 5, 9));
+      }
+      bean.setAttribute("fill", col);
+      document.getElementById("w-spot1").setAttribute("opacity", prog(t, 5.2, 8.2).toFixed(2));
+      document.getElementById("w-spot2").setAttribute("opacity", prog(t, 6.5, 9.5).toFixed(2));
+
+      const b1y = 192 - ((swayTime * 14) % 28);
+      const b2y = 188 - (((swayTime * 10) + 12) % 24);
+      document.getElementById("wb1").setAttribute("cy", b1y.toFixed(1));
+      document.getElementById("wb2").setAttribute("cy", b2y.toFixed(1));
+    }
+
+    // ========= 主動畫迴圈 =========
+    function animate(ts) {
+      if (lastFrameTime === null) lastFrameTime = ts;
+      const dt = Math.min((ts - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = ts;
+      swayClock += dt;
+
+      if (isPlaying) {
+        currentT += dt * 0.72;
+        if (currentT >= 10) {
+          currentT = 10;
+          targetT = 10;
+          stopPlay();
+        } else {
+          targetT = currentT;
+        }
+        updateTexts(Math.round(currentT));
+      } else {
+        const diff = targetT - currentT;
+        if (Math.abs(diff) > 0.005) {
+          currentT += diff * Math.min(1, dt * 7);
+        } else {
+          currentT = targetT;
+        }
+      }
+
+      renderAll(currentT, swayClock);
+      requestAnimationFrame(animate);
+    }
+
+    function stopPlay() {
+      isPlaying = false;
+      playBtn.textContent = "▶ 播放";
+    }
+
+    function goToDay(day) {
+      stopPlay();
+      targetT = Number(day);
+      updateTexts(targetT);
+    }
+
+    // ========= 事件綁定 =========
+    playBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        stopPlay();
+      } else {
+        if (currentT >= 9.95) {
+          currentT = 1;
+          targetT = 1;
+        }
+        isPlaying = true;
+        playBtn.textContent = "⏸ 暫停";
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      stopPlay();
+      currentT = 1;
+      targetT = 1;
+      updateTexts(1);
+    });
+
+    daySlider.addEventListener("input", e => {
+      goToDay(e.target.value);
+    });
+
+    quickBtns.forEach(btn => {
+      btn.addEventListener("click", () => goToDay(btn.dataset.day));
+    });
+
+    labelBtn.addEventListener("click", () => {
+      showLabels = !showLabels;
+      labelBtn.classList.toggle("active", showLabels);
+      labelBtn.textContent = showLabels ? "🏷️ 根、莖、葉：開" : "🏷️ 根、莖、葉：關";
+    });
+
+    boxBtn.addEventListener("click", () => {
+      boxOpened = !boxOpened;
+      document.getElementById("black-box").classList.toggle("opened", boxOpened);
+      boxBtn.textContent = boxOpened ? "📦 蓋回黑盒" : "📦 打開黑盒看看";
+    });
+
+    // ========= 版面二：小測驗邏輯 =========
+    const solved = { 1: false, 2: false, 3: false };
+
+    window.answerQuiz = function (qNum, isCorrect, btn) {
+      const card = btn.closest(".q-card");
+      const opts = card.querySelectorAll(".q-opt");
+      const fb = document.getElementById(`fb-${qNum}`);
+
+      opts.forEach(o => o.classList.remove("is-right", "is-wrong"));
+
+      if (isCorrect) {
+        btn.classList.add("is-right");
+        fb.textContent = "🎉 答對了！真棒！";
+        fb.className = "q-fb ok";
+        solved[qNum] = true;
+      } else {
+        btn.classList.add("is-wrong");
+        fb.textContent = "💪 再想想，或回實驗看看喔！";
+        fb.className = "q-fb no";
+      }
+
+      const count = Object.values(solved).filter(Boolean).length;
+      document.getElementById("starScore").textContent = `已獲得：⭐ ${count} / 3`;
+    };
+
+    window.resetQuiz = function () {
+      solved[1] = solved[2] = solved[3] = false;
+      document.getElementById("starScore").textContent = "已獲得：⭐ 0 / 3";
+      document.querySelectorAll(".q-opt").forEach(o => o.classList.remove("is-right", "is-wrong"));
+      document.querySelectorAll(".q-fb").forEach(f => { f.textContent = ""; });
+    };
+
+    // 啟動
+    updateTexts(1);
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
+```
